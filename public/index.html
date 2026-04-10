@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Blast Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Score 영역 -->
+        <div class="score-section">
+            <h1>Block Blast</h1>
+            <div class="score-display">
+                <p>Score: <span id="score">0</span></p>
+                <p>High Score: <span id="highScore">0</span></p>
+            </div>
+        </div>
+
+        <!-- Board 영역 -->
+        <div class="board-section">
+            <div id="board" class="board"></div>
+        </div>
+
+        <!-- Blocks 영역 (대기소) -->
+        <div class="blocks-section">
+            <h3>다음 블록</h3>
+            <div class="waiting-blocks">
+                <div id="block-1" class="block-slot"></div>
+                <div id="block-2" class="block-slot"></div>
+                <div id="block-3" class="block-slot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over 모달 -->
+    <div id="gameOverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>게임 오버!</h2>
+            <div class="game-over-stats">
+                <p>최종 점수: <span id="finalScore">0</span></p>
+                <p>최고 점수: <span id="finalHighScore">0</span></p>
+            </div>
+            <button id="restartBtn" class="restart-button">다시 시작</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

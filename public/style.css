@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Score 영역 */
+.score-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.score-section h1 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2.5em;
+}
+
+.score-display {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.score-display p {
+    font-size: 1.2em;
+    color: #555;
+    font-weight: bold;
+}
+
+#score, #highScore {
+    color: #667eea;
+    font-weight: bold;
+}
+
+/* Board 영역 */
+.board-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 2px;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 500px;
+}
+
+/* Board 셀 */
+.cell {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    cursor: grab;
+    transition: all 0.2s ease;
+    min-height: 40px;
+}
+
+.cell:hover {
+    background: #e8f0ff;
+    border-color: #667eea;
+}
+
+.cell.occupied {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.cell.preview {
+    background: #d0d0ff;
+    border-color: #667eea;
+}
+
+/* Blocks 영역 */
+.blocks-section {
+    text-align: center;
+}
+
+.blocks-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.waiting-blocks {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.block-slot {
+    width: 80px;
+    height: 80px;
+    background: #f5f5f5;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+    transition: all 0.2s ease;
+}
+
+.block-slot:hover {
+    border-color: #667eea;
+    background: #e8f0ff;
+}
+
+.block-slot.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    .board {
+        max-width: 100%;
+    }
+
+    .score-section h1 {
+        font-size: 2em;
+    }
+
+    .block-slot {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* 게임 오버 모달 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+    max-width: 400px;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    color: #333;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #FF6B6B;
+}
+
+.game-over-stats {
+    margin: 30px 0;
+    font-size: 1.3em;
+}
+
+.game-over-stats p {
+    margin: 15px 0;
+    color: #555;
+}
+
+.game-over-stats p span {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.restart-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.restart-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.restart-button:active {
+    transform: translateY(0);
+}
